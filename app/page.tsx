@@ -173,8 +173,8 @@ export default function Home() {
             </h2>
             <div className="reveal lg:pb-2">
               <p className="max-w-[36ch] text-[0.9375rem] text-paper/75">
-                Harga di bawah sudah termasuk pajak. Biaya layanan {formatIDR(SERVICE_FEE)}
-                ditambahkan di halaman pembayaran.
+                Harga di bawah sudah termasuk pajak. Biaya layanan{" "}
+                {formatIDR(SERVICE_FEE)} ditambahkan di halaman pembayaran.
               </p>
               <Link href="/register" className="btn btn--red mt-5">
                 Pilih tiket sekarang
