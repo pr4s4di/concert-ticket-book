@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Sore Bersama">
+  <!-- paper, red plate, ink type: the site's palette in hex, since a favicon cannot read CSS variables -->
+  <rect width="64" height="64" fill="#f1ece0" />
+  <rect x="0" y="0" width="64" height="9" fill="#c4402b" />
+  <text x="32" y="45" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="700" text-anchor="middle" fill="#221d18" letter-spacing="0.5">SB</text>
+</svg>
