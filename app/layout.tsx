@@ -1,51 +1,52 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { connection } from "next/server";
-import { Big_Shoulders, Familjen_Grotesk } from "next/font/google";
+import { IBM_Plex_Mono, Manrope, Syne } from "next/font/google";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import "./globals.css";
 
-const display = Big_Shoulders({
-  variable: "--font-big-shoulders",
+const display = Syne({
+  variable: "--font-syne",
   subsets: ["latin"],
-  weight: "variable",
+  weight: ["500", "600", "700", "800"],
   display: "swap",
 });
 
-const body = Familjen_Grotesk({
-  variable: "--font-familjen",
+const body = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin"],
-  weight: "variable",
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+});
+
+const mono = IBM_Plex_Mono({
+  variable: "--font-ibm-plex-mono",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
   title: {
-    default: "SORE BERSAMA 2027 · Pendaftaran tiket konser",
-    template: "%s · SORE BERSAMA",
+    default: "Sore Bersama 2027 · Tiket konser",
+    template: "%s · Sore Bersama",
   },
   description:
     "Konser sore di Lapangan Banteng, Jakarta, Sabtu 22 Mei 2027. Pilih kategori tiket, isi data pemesan, lalu selesaikan pendaftaran.",
 };
 
-/**
- * A nonce CSP is incompatible with a static shell: the nonce is minted per
- * request, so every route renders on demand. Opting out of the static shell
- * check is the documented trade for a strict script-src policy.
- */
 export const instant = false;
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
-  // The nonce CSP set in proxy.ts only applies to dynamically rendered pages.
   await connection();
 
   return (
-    <html lang="id" className={`${display.variable} ${body.variable}`}>
+    <html lang="id" className={`${display.variable} ${body.variable} ${mono.variable}`}>
       <body className="flex min-h-dvh flex-col">
         <a
           href="#konten"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:bg-ink focus:px-4 focus:py-3 focus:text-paper"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:rounded-full focus:bg-[var(--color-accent)] focus:px-4 focus:py-3 focus:font-semibold focus:text-[var(--color-accent-ink)]"
         >
           Lompat ke konten
         </a>

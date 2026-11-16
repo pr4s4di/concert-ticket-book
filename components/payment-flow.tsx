@@ -71,7 +71,7 @@ export function PaymentFlow() {
     return (
       <div className="shell py-12">
         <StepRail current={2} />
-        <p className="mt-10 text-ink-2">Memuat data pendaftaran dari tab ini...</p>
+        <p className="mt-10 text-[var(--color-ink-2)]">Memuat data pendaftaran dari tab ini...</p>
       </div>
     );
   }
@@ -80,13 +80,12 @@ export function PaymentFlow() {
     return (
       <div className="shell py-12">
         <StepRail current={2} />
-        <div className="mt-10 max-w-[52ch]">
-          <h1 className="display text-[clamp(2.2rem,5.5vw,3.4rem)] leading-[0.9]">
-            Belum ada tiket
-            <br />
-            yang dipilih
+        <div className="panel mt-10 max-w-[56ch] rounded-3xl p-6 sm:p-8">
+          <p className="kicker">Langkah 2</p>
+          <h1 className="display mt-3 text-[clamp(2.2rem,5.5vw,3.4rem)] leading-[0.92]">
+            Belum ada tiket yang dipilih
           </h1>
-          <p className="mt-4 text-ink-2">
+          <p className="mt-4 text-[var(--color-ink-2)]">
             Halaman pembayaran butuh data pemesan dari halaman pendaftaran. Pilih kategori tiket
             di sana, lalu kembali ke sini.
           </p>
@@ -102,19 +101,20 @@ export function PaymentFlow() {
     <div className="shell py-8 lg:py-12">
       <StepRail current={2} />
 
-      <div className="mt-8 max-w-[46ch]">
-        <h1 className="display text-[clamp(2.4rem,6vw,3.8rem)] leading-[0.9]">Pembayaran</h1>
-        <p className="mt-4 text-ink-2">
-          Periksa kategori dan totalnya, lalu pilih metode. Ini halaman simulasi: tidak ada uang
-          yang berpindah dan tidak ada data kartu yang diminta.
+      <div className="mt-8 max-w-[52ch]">
+        <p className="kicker">Langkah 2 dari 3</p>
+        <h1 className="display mt-3 text-[clamp(2.4rem,6vw,4rem)] leading-[0.92]">Pembayaran</h1>
+        <p className="mt-4 text-[var(--color-ink-2)]">
+          Periksa kategori dan totalnya, lalu pilih metode. Ini simulasi pembayaran: tidak ada
+          uang yang berpindah dan tidak ada data kartu yang diminta.
         </p>
       </div>
 
-      <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start lg:gap-14">
-        <div>
-          <fieldset id="metode" tabIndex={-1}>
-            <legend className="display text-[1.6rem] leading-none">Metode pembayaran</legend>
-            <div className="mt-4 border-t border-ink/25">
+      <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start lg:gap-10">
+        <div className="space-y-6">
+          <fieldset id="metode" tabIndex={-1} className="panel rounded-3xl p-5 sm:p-6">
+            <legend className="display px-1 text-[1.6rem] leading-none">Metode pembayaran</legend>
+            <div className="mt-5 space-y-2">
               {METHODS.map((item) => (
                 <label
                   key={item.id}
@@ -137,54 +137,51 @@ export function PaymentFlow() {
                       <circle cx="6" cy="6" r="3.4" fill="currentColor" />
                     </svg>
                   </span>
-                  <span className="min-w-0">
-                    <span className="tier-name block text-[1.0625rem] font-semibold leading-snug">
+                  <span className="col-span-2 min-w-0">
+                    <span className="tier-name block text-[1.05rem] font-semibold leading-snug text-[var(--color-ink)]">
                       {item.name}
                     </span>
-                    <span className="mt-1.5 block text-[0.875rem] leading-snug text-ink-2">
+                    <span className="mt-1 block text-[0.9rem] leading-snug text-[var(--color-ink-3)]">
                       {item.note}
                     </span>
                   </span>
                 </label>
               ))}
             </div>
+            {error ? (
+              <p className="error-text mt-4">
+                <span aria-hidden="true">!</span>
+                {error}
+              </p>
+            ) : null}
           </fieldset>
 
-          {error ? (
-            <p className="error-text mt-4">
-              <span aria-hidden="true">!</span>
-              {error}
-            </p>
-          ) : null}
-
-          <div className="mt-8 border-t border-ink/20 pt-5">
-            <h2 className="text-[0.7rem] font-semibold tracking-[0.12em] text-ink-3 uppercase">
-              Pemesan
-            </h2>
-            <dl className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
+          <div className="panel rounded-3xl p-5 sm:p-6">
+            <p className="kicker">Data pemesan</p>
+            <dl className="mt-4 grid gap-4 text-sm sm:grid-cols-2">
               <div>
-                <dt className="text-ink-2">Nama</dt>
-                <dd className="font-medium">{draft.registration.fullName}</dd>
+                <dt className="text-[var(--color-ink-3)]">Nama</dt>
+                <dd className="mt-0.5 font-semibold text-[var(--color-ink)]">{draft.registration.fullName}</dd>
               </div>
               <div>
-                <dt className="text-ink-2">NIK</dt>
-                <dd className="tabular font-medium">{maskNik(draft.registration.nik)}</dd>
+                <dt className="text-[var(--color-ink-3)]">NIK</dt>
+                <dd className="tabular mt-0.5 font-semibold text-[var(--color-ink)]">{maskNik(draft.registration.nik)}</dd>
               </div>
               <div>
-                <dt className="text-ink-2">Email</dt>
-                <dd className="font-medium break-all">{draft.registration.email}</dd>
+                <dt className="text-[var(--color-ink-3)]">Email</dt>
+                <dd className="mt-0.5 break-all font-medium text-[var(--color-ink-2)]">{draft.registration.email}</dd>
               </div>
               <div>
-                <dt className="text-ink-2">WhatsApp</dt>
-                <dd className="tabular font-medium">{draft.registration.phone}</dd>
+                <dt className="text-[var(--color-ink-3)]">WhatsApp</dt>
+                <dd className="tabular mt-0.5 font-medium text-[var(--color-ink-2)]">{draft.registration.phone}</dd>
               </div>
             </dl>
-            <p className="mt-3 text-xs text-ink-3">
-              Salah isi?{" "}
+            <p className="mt-4 text-xs text-[var(--color-ink-3)]">
+              Ada yang salah?{" "}
               <Link className="link" href="/register">
                 Ulangi pendaftaran
-              </Link>
-              . Data yang tersimpan di tab ini akan diganti.
+              </Link>{" "}
+              untuk mengganti data di tab ini.
             </p>
           </div>
         </div>
@@ -199,9 +196,9 @@ export function PaymentFlow() {
               { label: "Harga tiket", value: formatIDR(tier.price) },
               { label: "Biaya layanan", value: formatIDR(SERVICE_FEE) },
               { label: "Total", value: formatIDR(total), strong: true },
-              { label: "Tanggal", value: "22.05.27" },
+              { label: "Tanggal", value: "22 Mei 2027" },
             ]}
-            note="Harga sudah termasuk pajak. Tiket tidak dapat dikembalikan."
+            note="Harga sudah termasuk pajak. Tiket contoh ini tidak dapat dikembalikan."
           />
 
           <button
@@ -210,7 +207,7 @@ export function PaymentFlow() {
             className="btn mt-5 w-full"
             disabled={paying}
           >
-            {paying ? "Memproses..." : `Bayar ${formatIDR(total)}`}
+            {paying ? "Memproses pembayaran..." : `Bayar ${formatIDR(total)}`}
           </button>
 
           <p className="hint mt-3" aria-live="polite">

@@ -9,13 +9,13 @@ export function TierList({
   onChange: (id: TierId) => void;
 }) {
   return (
-    <fieldset id="tier">
-      <legend className="display text-[1.6rem] leading-none">Kategori tiket</legend>
-      <p className="hint mt-1">
+    <fieldset id="tier" className="panel rounded-3xl p-5 sm:p-6">
+      <legend className="display px-1 text-[1.7rem] leading-none">Kategori tiket</legend>
+      <p className="hint mt-2">
         Harga per tiket. Biaya layanan {formatIDR(SERVICE_FEE)} ditambahkan di halaman pembayaran.
       </p>
 
-      <div className="mt-4 border-t border-ink/25">
+      <div className="mt-5 space-y-2">
         {TIERS.map((tier) => (
           <label key={tier.id} className="tier-row" data-selected={value === tier.id}>
             <input
@@ -32,14 +32,19 @@ export function TierList({
               </svg>
             </span>
             <span className="min-w-0">
-              <span className="tier-name display block text-[1.3rem] leading-none transition-colors">
+              <span className="tier-name display block text-[1.35rem] leading-none transition-colors">
                 {tier.name}
               </span>
+              <span className="mt-1 block text-[0.68rem] font-semibold tracking-[0.14em] text-[var(--color-ink-3)] uppercase">
+                {tier.kind}
+              </span>
             </span>
-            <span className="tabular text-right text-[0.9375rem] font-medium">
+            <span className="tabular text-right text-[0.98rem] font-semibold text-[var(--color-ink)]">
               {formatIDR(tier.price)}
             </span>
-            <span className="col-span-2 text-[0.875rem] leading-snug text-ink-2">{tier.view}</span>
+            <span className="col-span-2 text-[0.9rem] leading-snug text-[var(--color-ink-3)] sm:col-start-2 sm:col-span-2">
+              {tier.view}
+            </span>
           </label>
         ))}
       </div>

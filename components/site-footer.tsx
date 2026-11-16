@@ -6,17 +6,18 @@ const EMAIL = "halo@sorebersama.id";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-ink/20 bg-paper-2">
+    <footer className="mt-16 border-t border-[var(--color-line-soft)] bg-[color-mix(in_oklab,var(--color-bg-elev)_70%,transparent)]">
       <div className="shell grid gap-10 py-12 md:grid-cols-[1.3fr_1fr_1fr] md:gap-8">
         <div>
-          <p className="display text-[2.6rem] leading-[0.9]">Sore Bersama</p>
-          <p className="mt-3 max-w-[30ch] text-sm text-ink-2">
+          <p className="kicker">Konser sore Jakarta</p>
+          <p className="display mt-2 text-[2.4rem] leading-[0.9]">Sore Bersama</p>
+          <p className="mt-3 max-w-[32ch] text-sm text-[var(--color-ink-3)]">
             Sabtu, 22 Mei 2027. Lapangan Banteng, Jakarta Pusat.
           </p>
         </div>
 
         <div>
-          <h2 className="text-[0.875rem] font-semibold">Panitia</h2>
+          <h2 className="text-[0.9rem] font-semibold text-[var(--color-ink)]">Panitia</h2>
           <ul className="mt-3 space-y-2 text-sm">
             <li>
               <a
@@ -37,7 +38,7 @@ export function SiteFooter() {
         </div>
 
         <div>
-          <h2 className="text-[0.875rem] font-semibold">Informasi</h2>
+          <h2 className="text-[0.9rem] font-semibold text-[var(--color-ink)]">Informasi</h2>
           <ul className="mt-3 space-y-2 text-sm">
             <li>
               <Link className="link" href="/register">
@@ -53,8 +54,8 @@ export function SiteFooter() {
         </div>
       </div>
 
-      <div className="border-t border-ink/15">
-        <div className="shell py-4 text-[0.8125rem] leading-relaxed text-ink-2">
+      <div className="border-t border-[var(--color-line-soft)]">
+        <div className="shell py-4 text-[0.8rem] leading-relaxed text-[var(--color-ink-3)]">
           <p>
             Situs demo untuk presentasi. Tidak ada transaksi nyata, tidak ada tiket yang
             diterbitkan, dan seluruh data acara masih contoh.
