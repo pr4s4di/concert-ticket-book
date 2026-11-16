@@ -14,11 +14,11 @@ const RULES = [
   },
   {
     title: "Tiket tidak bisa dipindahtangankan",
-    body: "Tiket tidak dapat dijual kembali, dipindahtangankan, atau dikembalikan, termasuk kalau kamu berhalangan hadir.",
+    body: "Tiket tidak dapat dijual kembali, dipindahtangankan, atau dikembalikan, termasuk jika kamu berhalangan hadir.",
   },
   {
     title: "Bawa KTP asli",
-    body: "Petugas memeriksa KTP di gerbang. Kalau data tidak cocok, panitia bisa menolak masuk tanpa pengembalian dana.",
+    body: "Petugas memeriksa KTP di gerbang. Jika data tidak cocok, panitia bisa menolak masuk tanpa pengembalian dana.",
   },
   {
     title: "Jam masuk",
@@ -30,7 +30,7 @@ const RULES = [
   },
   {
     title: "Anak dan pendamping",
-    body: "Pengunjung di bawah 12 tahun harus didampingi orang dewasa yang punya tiket sendiri.",
+    body: "Pengunjung di bawah 12 tahun harus didampingi orang dewasa yang memiliki tiket sendiri.",
   },
   {
     title: "Barang bawaan",
@@ -44,38 +44,40 @@ const RULES = [
 
 export default function TermsPage() {
   return (
-    <div className="shell max-w-[760px] py-12 lg:py-16">
+    <div className="shell max-w-[820px] py-12 lg:py-16">
       <Link className="link text-sm" href="/register">
         Kembali ke pendaftaran
       </Link>
 
-      <h1 className="display mt-6 text-[clamp(2.4rem,6vw,3.8rem)] leading-[0.9]">
+      <p className="kicker mt-8">Informasi penting</p>
+      <h1 className="display mt-3 text-[clamp(2.4rem,6vw,4rem)] leading-[0.92]">
         Ketentuan acara
       </h1>
-      <p className="mt-4 max-w-[54ch] text-ink-2">
+      <p className="mt-4 max-w-[56ch] text-[var(--color-ink-2)]">
         Berlaku untuk semua kategori tiket Sore Bersama 2027, Sabtu 22 Mei 2027 di Lapangan
         Banteng, Jakarta Pusat.
       </p>
 
-      <ol className="mt-10 border-t border-ink/25">
+      <ol className="mt-10 grid gap-3">
         {RULES.map((rule, index) => (
-          <li
-            key={rule.title}
-            className="grid grid-cols-[2.5rem_1fr] gap-x-4 border-b border-ink/15 py-5"
-          >
-            <span className="tabular text-sm text-ink-3">
-              {String(index + 1).padStart(2, "0")}
-            </span>
-            <div>
-              <h2 className="text-[1.0625rem] font-semibold">{rule.title}</h2>
-              <p className="mt-1 max-w-[58ch] text-[0.9375rem] text-ink-2">{rule.body}</p>
+          <li key={rule.title} className="panel rounded-2xl p-5">
+            <div className="flex gap-4">
+              <span className="tabular mt-0.5 inline-flex h-8 w-8 flex-none items-center justify-center rounded-full border border-[var(--color-line)] text-xs font-semibold text-[var(--color-accent)]">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <div>
+                <h2 className="text-[1.05rem] font-semibold text-[var(--color-ink)]">{rule.title}</h2>
+                <p className="mt-1.5 max-w-[60ch] text-[0.95rem] leading-relaxed text-[var(--color-ink-2)]">
+                  {rule.body}
+                </p>
+              </div>
             </div>
           </li>
         ))}
       </ol>
 
-      <p className="mt-8 text-sm text-ink-2">
-        Ada yang mau ditanyakan? Hubungi panitia lewat{" "}
+      <p className="mt-8 text-sm text-[var(--color-ink-2)]">
+        Ada pertanyaan? Hubungi panitia lewat{" "}
         <a
           className="link"
           href="https://wa.me/6281200001111"

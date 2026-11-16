@@ -4,32 +4,28 @@ import { formatIDR } from "@/lib/format";
 import { SERVICE_FEE, TIERS } from "@/lib/rules";
 
 const SCHEDULE = [
-  { time: "14.00", label: "Shuttle bus pertama", note: "Dari Stasiun Juanda" },
-  { time: "15.00", label: "Gerbang dibuka", note: "Bawa KTP asli" },
-  { time: "16.00", label: "Musik mulai", note: "Panggung utama" },
-  { time: "22.00", label: "Musik selesai", note: "Shuttle terakhir 22.30" },
+  { time: "14.00", label: "Shuttle pertama", note: "Dari Stasiun Juanda, tiap 20 menit" },
+  { time: "15.00", label: "Gerbang dibuka", note: "Tunjukkan KTP asli dan kode pesanan" },
+  { time: "16.00", label: "Musik mulai", note: "Panggung utama di Lapangan Banteng" },
+  { time: "22.00", label: "Acara selesai", note: "Shuttle terakhir berangkat pukul 22.30" },
 ];
 
 const FACILITIES = [
   {
-    name: "Bazaar",
-    body: "Tenant makanan, kopi, dan cetakan lokal buka dari gerbang sampai acara selesai. Ada juga meja kerajinan dari lima studio kecil di Jakarta.",
-    note: "Sisi timur",
+    name: "Bazaar kuliner",
+    body: "Tenant makanan, kopi, dan cetakan lokal dari gerbang sampai acara selesai. Area makan ada di sisi timur lapangan.",
   },
   {
     name: "Shuttle bus",
-    body: "Bus gratis dari Stasiun Juanda dan Halte Gambir, berangkat tiap 20 menit. Bus terakhir meninggalkan lokasi pukul 22.30.",
-    note: "Gratis",
+    body: "Bus gratis dari Stasiun Juanda dan Halte Gambir, berangkat setiap 20 menit. Bus terakhir pulang pukul 22.30.",
   },
   {
-    name: "Isi ulang air",
-    body: "Dua stasiun air minum di sisi barat dan timur lapangan. Bawa botol kosong, botol kaca tidak diizinkan masuk.",
-    note: "Bawa botol",
+    name: "Stasiun isi ulang air",
+    body: "Dua titik isi ulang di sisi barat dan timur. Bawa botol kosong, botol kaca tidak diizinkan masuk.",
   },
   {
     name: "Pos kesehatan",
-    body: "Tim medis dan ruang laktat di dekat gerbang barat, buka sampai acara selesai.",
-    note: "Gerbang barat",
+    body: "Tim medis dan ruang laktasi di dekat gerbang barat, aktif selama acara berlangsung.",
   },
 ];
 
@@ -38,71 +34,105 @@ const MIN_PRICE = Math.min(...TIERS.map((tier) => tier.price));
 export default function Home() {
   return (
     <>
-      <section className="border-b border-ink/20">
-        <div className="shell grid grid-cols-1 gap-14 pt-14 pb-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-10 lg:pt-20 lg:pb-24">
+      <section className="relative overflow-hidden border-b border-[var(--color-line-soft)]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 opacity-50"
+          style={{
+            background:
+              "radial-gradient(700px 320px at 70% 20%, color-mix(in oklab, var(--color-accent) 22%, transparent), transparent 60%)",
+          }}
+        />
+        <div className="shell grid grid-cols-1 gap-12 pb-16 pt-14 lg:grid-cols-[1.08fr_0.92fr] lg:items-end lg:gap-10 lg:pb-24 lg:pt-20">
           <div className="print-in">
-            <h1 className="display text-[clamp(3.6rem,12.5vw,9.5rem)] leading-[0.82]">
-              <span className="block">Sore</span>
-              <span className="print-offset block text-red">Bersama</span>
+            <p className="kicker">Sabtu, 22 Mei 2027 · Lapangan Banteng, Jakarta</p>
+            <h1 className="display mt-4 text-[clamp(3.2rem,11vw,8.5rem)] text-[var(--color-ink)]">
+              Sore
+              <span className="block bg-gradient-to-r from-[var(--color-accent)] to-[oklch(0.9_0.1_95)] bg-clip-text text-transparent">
+                Bersama
+              </span>
             </h1>
-
-            <p className="mt-7 max-w-[46ch] text-[1.0625rem] leading-relaxed text-ink-2">
-              Konser sore di Lapangan Banteng, Jakarta Pusat. Gerbang buka pukul 15.00, musik
-              mulai 16.00, selesai 22.00.
+            <p className="mt-6 max-w-[48ch] text-[1.05rem] leading-relaxed text-[var(--color-ink-2)]">
+              Konser sore satu hari di ruang terbuka Lapangan Banteng. Gerbang buka pukul 15.00,
+              musik mulai 16.00, dan berakhir pukul 22.00.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
+            <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
               <Link href="/register" className="btn btn--red">
                 Daftar dan pilih tiket
               </Link>
-              <a href="#jadwal" className="link text-[0.9375rem] font-semibold">
-                Jadwal dan fasilitas
+              <a href="#jadwal" className="link text-[0.95rem] font-semibold">
+                Lihat jadwal acara
               </a>
             </div>
 
-            <p className="mt-4 text-sm text-ink-3">
-              Tiket mulai {formatIDR(MIN_PRICE)}. Satu pendaftaran untuk satu tiket.
-            </p>
+            <dl className="mt-10 grid grid-cols-2 gap-4 sm:max-w-xl sm:grid-cols-3">
+              <div className="panel rounded-2xl p-4">
+                <dt className="text-[0.72rem] font-semibold tracking-[0.12em] text-[var(--color-ink-3)] uppercase">
+                  Mulai dari
+                </dt>
+                <dd className="tabular mt-1 text-lg font-semibold text-[var(--color-ink)]">
+                  {formatIDR(MIN_PRICE)}
+                </dd>
+              </div>
+              <div className="panel rounded-2xl p-4">
+                <dt className="text-[0.72rem] font-semibold tracking-[0.12em] text-[var(--color-ink-3)] uppercase">
+                  Kategori
+                </dt>
+                <dd className="mt-1 text-lg font-semibold text-[var(--color-ink)]">
+                  {TIERS.length} pilihan
+                </dd>
+              </div>
+              <div className="panel col-span-2 rounded-2xl p-4 sm:col-span-1">
+                <dt className="text-[0.72rem] font-semibold tracking-[0.12em] text-[var(--color-ink-3)] uppercase">
+                  Biaya layanan
+                </dt>
+                <dd className="tabular mt-1 text-lg font-semibold text-[var(--color-ink)]">
+                  {formatIDR(SERVICE_FEE)}
+                </dd>
+              </div>
+            </dl>
           </div>
 
-          <div className="print-in print-in-late relative mx-auto w-full max-w-[380px] lg:mx-0 lg:justify-self-end">
+          <div className="print-in print-in-late relative mx-auto w-full max-w-[390px] lg:mx-0 lg:justify-self-end">
             <div
               aria-hidden="true"
-              className="halftone absolute -top-7 right-2 h-44 w-44 text-red opacity-25 lg:-right-6"
+              className="halftone absolute -right-4 -top-8 h-40 w-40 text-[var(--color-accent)] opacity-20"
             />
-            <div className="relative -rotate-[2.5deg]">
+            <div className="relative rotate-[1.5deg]">
               <TicketStub
                 heading="Sore Bersama"
-                subheading="Admit one · tiket contoh"
+                subheading="Contoh tiket masuk"
                 rows={[
-                  { label: "Tanggal", value: "22.05.27", strong: true },
-                  { label: "Gerbang", value: "15.00" },
-                  { label: "Lokasi", value: "Banteng, Jakarta" },
-                  { label: "Kategori", value: "7 pilihan" },
+                  { label: "Tanggal", value: "22 Mei 2027", strong: true },
+                  { label: "Gerbang", value: "15.00 WIB" },
+                  { label: "Lokasi", value: "Lapangan Banteng" },
+                  { label: "Akses", value: "1 orang, 1 tiket" },
                 ]}
                 serial="002187"
-                note="Tiket contoh untuk demo. Nomor seri tidak berlaku."
+                note="Contoh tampilan untuk demo. Kode ini tidak berlaku di gerbang."
               />
             </div>
           </div>
         </div>
       </section>
 
-      <section id="jadwal" className="border-b border-ink/20 bg-paper-2">
+      <section id="jadwal" className="border-b border-[var(--color-line-soft)]">
         <div className="shell py-16 lg:py-24">
-          <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-end lg:gap-10">
-            <h2 className="display reveal text-[clamp(2.3rem,5.6vw,4.2rem)] leading-[0.88]">
-              Satu sore
-              <br />
-              di lapangan
-            </h2>
-            <div className="reveal lg:pb-2">
-              <p className="max-w-[42ch] text-ink-2">
-                Semua area ada dalam satu lapangan, jadi pindah dari bazaar ke panggung cukup
-                jalan kaki. Datang lebih awal kalau ingin dapat posisi depan di area festival.
+          <div className="grid gap-8 lg:grid-cols-[1fr_1fr] lg:items-end">
+            <div>
+              <p className="kicker">Rundown hari acara</p>
+              <h2 className="display mt-3 text-[clamp(2.2rem,5vw,4rem)] leading-[0.95]">
+                Datang sore, pulang dengan jadwal yang jelas
+              </h2>
+            </div>
+            <div className="lg:pb-1">
+              <p className="max-w-[46ch] text-[var(--color-ink-2)]">
+                Semua area berada dalam satu lapangan. Pindah dari bazaar ke panggung cukup jalan
+                kaki. Jika ingin posisi depan di area festival, datang lebih awal.
               </p>
               <a
-                className="link mt-4 inline-block text-[0.9375rem] font-semibold"
+                className="link mt-4 inline-block text-[0.95rem] font-semibold"
                 href="https://www.google.com/maps/search/?api=1&query=Lapangan+Banteng+Jakarta"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -112,93 +142,97 @@ export default function Home() {
             </div>
           </div>
 
-          <dl className="reveal mt-12 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-ink/25 pt-6 sm:grid-cols-4 sm:gap-x-0 sm:divide-x sm:divide-ink/15">
+          <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {SCHEDULE.map((item) => (
-              <div key={item.time} className="sm:px-6 sm:first:pl-0 sm:last:pr-0">
-                <dt className="tabular display text-[clamp(2rem,4vw,2.8rem)] leading-none">
+              <li key={item.time} className="panel rounded-2xl p-5">
+                <p className="tabular display text-[2rem] leading-none text-[var(--color-accent)]">
                   {item.time}
-                </dt>
-                <dd className="mt-2.5 text-[0.9375rem] font-medium">{item.label}</dd>
-                <dd className="mt-1.5 text-[0.8125rem] text-ink-2">{item.note}</dd>
-              </div>
+                </p>
+                <p className="mt-3 text-[1rem] font-semibold text-[var(--color-ink)]">{item.label}</p>
+                <p className="mt-1.5 text-[0.88rem] leading-relaxed text-[var(--color-ink-2)]">{item.note}</p>
+              </li>
             ))}
-          </dl>
+          </ol>
         </div>
       </section>
 
-      <section className="border-b border-ink/20">
+      <section className="border-b border-[var(--color-line-soft)] bg-[color-mix(in_oklab,var(--color-bg-elev)_45%,transparent)]">
         <div className="shell py-16 lg:py-24">
           <div className="flex flex-wrap items-end justify-between gap-6">
-            <h2 className="display reveal text-[clamp(2rem,4.4vw,3.1rem)] leading-[0.9]">
-              Yang ada
-              <br />
-              di lapangan
-            </h2>
-            <p className="max-w-[34ch] text-sm text-ink-2">
-              Semua fasilitas ini termasuk dalam harga tiket, kecuali yang ditandai lain.
+            <div>
+              <p className="kicker">Fasilitas lapangan</p>
+              <h2 className="display mt-3 text-[clamp(2rem,4.4vw,3.4rem)] leading-[0.95]">
+                Yang tersedia di area acara
+              </h2>
+            </div>
+            <p className="max-w-[36ch] text-sm text-[var(--color-ink-2)]">
+              Fasilitas di bawah sudah termasuk dalam pengalaman acara, kecuali pembelian di tenant.
             </p>
           </div>
 
-          <ul className="mt-10 border-t border-ink/25">
+          <ul className="mt-10 grid gap-4 md:grid-cols-2">
             {FACILITIES.map((facility, index) => (
-              <li
-                key={facility.name}
-                className="grid grid-cols-[2.5rem_1fr] gap-x-4 gap-y-2 border-b border-ink/15 py-6 sm:grid-cols-[3rem_1fr_1.1fr] sm:items-start sm:gap-x-8"
-              >
-                <span className="tabular text-sm text-ink-3">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <div>
-                  <h3 className="display text-[1.75rem] leading-none">{facility.name}</h3>
-                  <p className="mt-2 text-[0.7rem] font-semibold tracking-[0.12em] text-ink-3 uppercase">
-                    {facility.note}
-                  </p>
+              <li key={facility.name} className="panel rounded-3xl p-6">
+                <div className="flex items-start gap-4">
+                  <span className="tabular mt-0.5 inline-flex h-8 w-8 flex-none items-center justify-center rounded-full border border-[var(--color-line)] text-xs font-semibold text-[var(--color-accent)]">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <div>
+                    <h3 className="text-[1.2rem] font-semibold leading-tight text-[var(--color-ink)]">
+                      {facility.name}
+                    </h3>
+                    <p className="mt-2 text-[0.95rem] leading-relaxed text-[var(--color-ink-2)]">
+                      {facility.body}
+                    </p>
+                  </div>
                 </div>
-                <p className="col-start-2 max-w-[46ch] text-[0.9375rem] text-ink-2 sm:col-start-3">
-                  {facility.body}
-                </p>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      <section className="bg-ink text-paper">
+      <section className="relative overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-[color-mix(in_oklab,var(--color-accent)_12%,transparent)] to-transparent"
+        />
         <div className="shell py-16 lg:py-24">
-          <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-end lg:gap-10">
-            <h2 className="display reveal text-[clamp(2.3rem,5.6vw,4.2rem)] leading-[0.88] text-paper">
-              Tujuh kategori,
-              <br />
-              satu lapangan
-            </h2>
-            <div className="reveal lg:pb-2">
-              <p className="max-w-[36ch] text-[0.9375rem] text-paper/75">
-                Harga di bawah sudah termasuk pajak. Biaya layanan{" "}
-                {formatIDR(SERVICE_FEE)} ditambahkan di halaman pembayaran.
+          <div className="grid gap-8 lg:grid-cols-[1fr_1fr] lg:items-end">
+            <div>
+              <p className="kicker">Kategori tiket</p>
+              <h2 className="display mt-3 text-[clamp(2.2rem,5vw,4rem)] leading-[0.95]">
+                Pilih area duduk atau berdiri sesuai cara kamu menikmati konser
+              </h2>
+            </div>
+            <div className="lg:pb-1">
+              <p className="max-w-[44ch] text-[var(--color-ink-2)]">
+                Harga di bawah sudah termasuk pajak. Biaya layanan {formatIDR(SERVICE_FEE)} akan
+                ditambahkan saat ringkasan pembayaran.
               </p>
               <Link href="/register" className="btn btn--red mt-5">
-                Pilih tiket sekarang
+                Mulai pilih tiket
               </Link>
             </div>
           </div>
 
-          <ul className="reveal mt-12 border-t border-paper/25">
+          <ul className="mt-10 grid gap-3 sm:grid-cols-2">
             {TIERS.map((tier) => (
               <li
                 key={tier.id}
-                className="flex items-baseline justify-between gap-6 border-b border-paper/15 py-3.5"
+                className="panel flex items-center justify-between gap-4 rounded-2xl px-5 py-4"
               >
-                <span className="flex items-baseline gap-3">
-                  <span className="display text-[1.35rem] leading-none text-paper">
+                <div className="min-w-0">
+                  <p className="display text-[1.4rem] leading-none text-[var(--color-ink)]">
                     {tier.name}
-                  </span>
-                  <span className="text-[0.7rem] font-semibold tracking-[0.12em] text-paper/70 uppercase">
+                  </p>
+                  <p className="mt-1 text-[0.72rem] font-semibold tracking-[0.14em] text-[var(--color-ink-3)] uppercase">
                     {tier.kind}
-                  </span>
-                </span>
-                <span className="tabular text-[0.9375rem] text-paper">
+                  </p>
+                </div>
+                <p className="tabular text-[1rem] font-semibold text-[var(--color-accent)]">
                   {formatIDR(tier.price)}
-                </span>
+                </p>
               </li>
             ))}
           </ul>

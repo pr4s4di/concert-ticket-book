@@ -79,21 +79,35 @@ export function RegisterFlow() {
     <div className="shell py-8 lg:py-12">
       <StepRail current={1} />
 
-      <div className="mt-8 max-w-[46ch]">
-        <h1 className="display text-[clamp(2.4rem,6vw,3.8rem)] leading-[0.9]">
-          Pilih tiket,
-          <br />
-          isi data pemesan
-        </h1>
-        <p className="mt-4 text-ink-2">
-          Satu pendaftaran untuk satu tiket. Data yang kamu isi dipakai untuk verifikasi di
-          gerbang, jadi samakan dengan KTP.
-        </p>
+      <div className="mt-8 grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
+        <div className="max-w-[52ch]">
+          <p className="kicker">Langkah 1 dari 3</p>
+          <h1 className="display mt-3 text-[clamp(2.4rem,6vw,4rem)] leading-[0.92]">
+            Pilih area konser dan isi data pemesan
+          </h1>
+          <p className="mt-4 text-[var(--color-ink-2)]">
+            Satu pendaftaran untuk satu tiket. Data dipakai untuk verifikasi di gerbang, jadi
+            pastikan sama dengan KTP yang kamu bawa.
+          </p>
+        </div>
+        <div className="panel rounded-2xl p-4 text-sm text-[var(--color-ink-3)] lg:mb-1">
+          <p className="font-semibold text-[var(--color-ink)]">Sebelum lanjut</p>
+          <ul className="mt-2 space-y-1.5">
+            <li>Siapkan NIK 16 digit dan nomor WhatsApp aktif.</li>
+            <li>Data pendaftaran tersimpan di tab browser ini sampai pembayaran selesai.</li>
+          </ul>
+        </div>
       </div>
 
-      <div className="mt-10 grid gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:gap-14">
-        <div className="lg:sticky lg:top-24 lg:self-start">
+      <div className="mt-10 grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-10">
+        <div className="lg:sticky lg:top-24">
           <SeatMap selected={tierId} />
+          {errors.tier ? (
+            <p className="error-text mt-3">
+              <span aria-hidden="true">!</span>
+              {errors.tier}
+            </p>
+          ) : null}
         </div>
 
         <TierList value={tierId} onChange={setTierId} />
@@ -103,19 +117,19 @@ export function RegisterFlow() {
         id="registrasi"
         noValidate
         onSubmit={handleSubmit}
-        className="mt-14 grid gap-10 border-t border-ink/20 pt-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start lg:gap-14"
+        className="mt-12 grid gap-8 border-t border-[var(--color-line-soft)] pt-10 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start lg:gap-10"
       >
         <div>
           {messages.length > 0 ? (
             <div
               ref={summaryRef}
               tabIndex={-1}
-              className="mb-8 border border-red-deep bg-red/5 p-4"
+              className="mb-8 rounded-2xl border border-[color-mix(in_oklab,var(--color-danger)_55%,transparent)] bg-[color-mix(in_oklab,var(--color-danger)_12%,transparent)] p-4"
             >
-              <p className="font-semibold text-red-deep">
+              <p className="font-semibold text-[color-mix(in_oklab,var(--color-danger)_85%,white)]">
                 Ada {messages.length} bagian yang perlu diperbaiki.
               </p>
-              <ul className="mt-2 space-y-1 text-sm">
+              <ul className="mt-2 space-y-1 text-sm text-[var(--color-ink-2)]">
                 {messages.map(([field, message]) => (
                   <li key={field}>
                     <a className="link" href={`#${field}`}>
@@ -127,8 +141,8 @@ export function RegisterFlow() {
             </div>
           ) : null}
 
-          <fieldset>
-            <legend className="display text-[1.6rem] leading-none">Data diri</legend>
+          <fieldset className="panel rounded-3xl p-5 sm:p-6">
+            <legend className="display px-1 text-[1.6rem] leading-none">Data pemesan</legend>
 
             <div className="mt-5 grid gap-5 sm:grid-cols-2">
               <div className="field sm:col-span-2">
@@ -235,8 +249,8 @@ export function RegisterFlow() {
             </div>
           </fieldset>
 
-          <fieldset className="mt-10">
-            <legend className="display text-[1.6rem] leading-none">Kontak</legend>
+          <fieldset className="panel mt-6 rounded-3xl p-5 sm:p-6">
+            <legend className="display px-1 text-[1.6rem] leading-none">Kontak</legend>
 
             <div className="mt-5 grid gap-5 sm:grid-cols-2">
               <div className="field">
@@ -319,7 +333,7 @@ export function RegisterFlow() {
             </div>
           </fieldset>
 
-          <div className="mt-8 border-t border-ink/20 pt-6">
+          <div className="mt-6 rounded-2xl border border-[var(--color-line-soft)] bg-[color-mix(in_oklab,var(--color-bg-elev)_55%,transparent)] p-5">
             <div className="checkbox-row">
               <input
                 id="terms"
@@ -335,7 +349,7 @@ export function RegisterFlow() {
                 aria-invalid={Boolean(errors.terms)}
                 aria-describedby={errors.terms ? "terms-error" : undefined}
               />
-              <label htmlFor="terms" className="text-[0.9375rem]">
+              <label htmlFor="terms" className="text-[0.95rem] text-[var(--color-ink-2)]">
                 Saya sudah membaca dan setuju dengan{" "}
                 <Link className="link" href="/terms">
                   ketentuan acara
@@ -353,35 +367,41 @@ export function RegisterFlow() {
         </div>
 
         <aside className="lg:sticky lg:top-24">
-          <div className="border border-ink/25 bg-paper-2 p-5">
-            <p className="text-[0.7rem] font-semibold tracking-[0.12em] text-ink-3 uppercase">
-              Ringkasan
-            </p>
-            <p className="display mt-2 text-[1.6rem] leading-none">Sore Bersama</p>
+          <div className="panel rounded-3xl p-5">
+            <p className="kicker">Ringkasan pesanan</p>
+            <p className="display mt-2 text-[1.8rem] leading-none">Sore Bersama</p>
 
-            <dl className="mt-4 space-y-2 text-sm">
-              <div className="flex justify-between gap-4">
-                <dt className="text-ink-2">Kategori</dt>
-                <dd className="font-medium">{tier ? tier.name : "Belum dipilih"}</dd>
+            <dl className="mt-5 space-y-3 text-sm">
+              <div className="flex items-start justify-between gap-4">
+                <dt className="text-[var(--color-ink-2)]">Kategori</dt>
+                <dd className="font-semibold text-[var(--color-ink)]">
+                  {tier ? tier.name : "Belum dipilih"}
+                </dd>
               </div>
-              <div className="flex justify-between gap-4">
-                <dt className="text-ink-2">Harga tiket</dt>
-                <dd className="tabular">{tier ? formatIDR(tier.price) : "-"}</dd>
+              <div className="flex items-start justify-between gap-4">
+                <dt className="text-[var(--color-ink-2)]">Harga tiket</dt>
+                <dd className="tabular text-[var(--color-ink-2)]">
+                  {tier ? formatIDR(tier.price) : "-"}
+                </dd>
               </div>
-              <div className="flex justify-between gap-4">
-                <dt className="text-ink-2">Biaya layanan</dt>
-                <dd className="tabular">{tier ? formatIDR(SERVICE_FEE) : "-"}</dd>
+              <div className="flex items-start justify-between gap-4">
+                <dt className="text-[var(--color-ink-2)]">Biaya layanan</dt>
+                <dd className="tabular text-[var(--color-ink-2)]">
+                  {tier ? formatIDR(SERVICE_FEE) : "-"}
+                </dd>
               </div>
-              <div className="flex justify-between gap-4 border-t border-ink/20 pt-2 font-semibold">
-                <dt>Total</dt>
-                <dd className="tabular">{tier ? formatIDR(totalFor(tier.price)) : "-"}</dd>
+              <div className="flex items-start justify-between gap-4 border-t border-[var(--color-line-soft)] pt-3 text-base font-semibold">
+                <dt className="text-[var(--color-ink)]">Total</dt>
+                <dd className="tabular text-[var(--color-accent)]">
+                  {tier ? formatIDR(totalFor(tier.price)) : "-"}
+                </dd>
               </div>
             </dl>
 
-            <button type="submit" className="btn mt-5 w-full" disabled={submitting}>
+            <button type="submit" className="btn mt-6 w-full" disabled={submitting}>
               {submitting ? "Menyimpan..." : "Lanjut ke pembayaran"}
             </button>
-            <p className="hint mt-3">
+            <p className="mt-3 text-sm text-[var(--color-ink-2)]">
               Data disimpan di tab ini sampai pembayaran selesai, tidak dikirim ke mana pun.
             </p>
           </div>

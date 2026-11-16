@@ -19,7 +19,7 @@ export function SuccessView() {
     return (
       <div className="shell py-12">
         <StepRail current={3} />
-        <p className="mt-10 text-ink-2">Memuat bukti pendaftaran dari tab ini...</p>
+        <p className="mt-10 text-[var(--color-ink-2)]">Memuat bukti pendaftaran dari tab ini...</p>
       </div>
     );
   }
@@ -28,14 +28,13 @@ export function SuccessView() {
     return (
       <div className="shell py-12">
         <StepRail current={3} />
-        <div className="mt-10 max-w-[52ch]">
-          <h1 className="display text-[clamp(2.2rem,5.5vw,3.4rem)] leading-[0.9]">
-            Belum ada
-            <br />
-            pendaftaran
+        <div className="panel mt-10 max-w-[56ch] rounded-3xl p-6 sm:p-8">
+          <p className="kicker">Langkah 3</p>
+          <h1 className="display mt-3 text-[clamp(2.2rem,5.5vw,3.4rem)] leading-[0.92]">
+            Belum ada pendaftaran
           </h1>
-          <p className="mt-4 text-ink-2">
-            Tab ini belum menyimpan pesanan. Kalau kamu baru menyelesaikan pembayaran di tab lain,
+          <p className="mt-4 text-[var(--color-ink-2)]">
+            Tab ini belum menyimpan pesanan. Jika kamu baru menyelesaikan pembayaran di tab lain,
             bukti pendaftaran hanya tersedia di tab tersebut.
           </p>
           <Link href="/register" className="btn mt-6">
@@ -59,21 +58,24 @@ export function SuccessView() {
     <div className="shell py-8 lg:py-12">
       <StepRail current={3} />
 
-      <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start lg:gap-14">
+      <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start lg:gap-10">
         <div>
-          <h1 className="display max-w-[20ch] text-[clamp(2.4rem,6vw,3.8rem)] leading-[0.9]">
-            Tiket tercatat
+          <p className="kicker">Langkah 3 dari 3</p>
+          <h1 className="display mt-3 max-w-[18ch] text-[clamp(2.4rem,6vw,4rem)] leading-[0.92]">
+            Tiket tercatat di tab ini
           </h1>
-          <p className="mt-4 max-w-[46ch] text-ink-2">
+          <p className="mt-4 max-w-[52ch] text-[var(--color-ink-2)]">
             Satu tiket {tier.name} atas nama {order.name}. Simpan kode pesanan di bawah dan
             tunjukkan bersama KTP asli di gerbang pada Sabtu, 22 Mei 2027.
           </p>
 
-          <div className="mt-8 border border-ink p-5">
-            <p className="text-[0.7rem] font-semibold tracking-[0.12em] text-ink-3 uppercase">
+          <div className="panel mt-8 rounded-3xl p-5 sm:p-6">
+            <p className="text-[0.72rem] font-semibold tracking-[0.14em] text-[var(--color-ink-2)] uppercase">
               Kode pesanan
             </p>
-            <p className="display tabular mt-1 text-[2rem] leading-none">{order.code}</p>
+            <p className="display tabular mt-2 text-[2.2rem] leading-none text-[var(--color-accent)]">
+              {order.code}
+            </p>
 
             <div className="mt-5 flex flex-wrap gap-3 no-print">
               <button type="button" className="btn btn--ghost" onClick={() => copyCode(order.code)}>
@@ -83,7 +85,7 @@ export function SuccessView() {
                 Cetak bukti
               </button>
             </div>
-            <p aria-live="polite" className="mt-3 text-xs text-ink-2">
+            <p aria-live="polite" className="mt-3 text-xs text-[var(--color-ink-3)]">
               {copyState === "done" ? "Kode tersalin ke papan klip." : null}
               {copyState === "failed"
                 ? "Browser menolak akses papan klip. Pilih kodenya manual, lalu salin."
@@ -91,16 +93,16 @@ export function SuccessView() {
             </p>
           </div>
 
-          <div className="mt-10">
-            <h2 className="text-[0.7rem] font-semibold tracking-[0.12em] text-ink-3 uppercase">
+          <div className="mt-8 panel rounded-3xl p-5 sm:p-6">
+            <h2 className="text-[0.72rem] font-semibold tracking-[0.14em] text-[var(--color-ink-3)] uppercase">
               Yang perlu dibawa
             </h2>
-            <ul className="mt-3 space-y-2 text-[0.9375rem]">
+            <ul className="mt-3 space-y-2 text-[0.95rem] text-[var(--color-ink-2)]">
               <li>KTP asli dengan nama yang sama seperti di tiket.</li>
-              <li>Kode pesanan di atas, dalam bentuk tangkapan layar juga boleh.</li>
+              <li>Kode pesanan di atas, tangkapan layar juga boleh.</li>
               <li>Botol minum kosong. Botol kaca tidak diizinkan masuk.</li>
             </ul>
-            <p className="mt-4 text-sm text-ink-2">
+            <p className="mt-4 text-sm text-[var(--color-ink-3)]">
               Jadwal shuttle dan gerbang ada di{" "}
               <Link className="link" href="/#jadwal">
                 bagian jadwal
@@ -109,7 +111,7 @@ export function SuccessView() {
             </p>
           </div>
 
-          <p className="mt-8 max-w-[52ch] text-xs text-ink-3">
+          <p className="mt-8 max-w-[54ch] text-xs text-[var(--color-ink-3)]">
             Ini demo, jadi tidak ada email konfirmasi yang dikirim dan tidak ada tiket sungguhan
             yang diterbitkan. Data pesanan hanya tersimpan di tab browser ini.
           </p>
@@ -123,7 +125,7 @@ export function SuccessView() {
               { label: "Nama", value: order.name, strong: true },
               { label: "Kategori", value: tier.name, strong: true },
               { label: "NIK", value: order.nikMasked },
-              { label: "Gerbang", value: "15.00" },
+              { label: "Gerbang", value: "15.00 WIB" },
               { label: "Total", value: formatIDR(order.total) },
               { label: "Metode", value: order.method },
             ]}
