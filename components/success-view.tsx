@@ -70,7 +70,7 @@ export function SuccessView() {
           </p>
 
           <div className="panel mt-8 rounded-3xl p-5 sm:p-6">
-            <p className="text-[0.72rem] font-semibold tracking-[0.14em] text-[var(--color-ink-3)] uppercase">
+            <p className="text-[0.72rem] font-semibold tracking-[0.14em] text-[var(--color-ink-2)] uppercase">
               Kode pesanan
             </p>
             <p className="display tabular mt-2 text-[2.2rem] leading-none text-[var(--color-accent)]">

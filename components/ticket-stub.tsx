@@ -20,7 +20,7 @@ export function TicketStub({ heading, subheading, rows, serial, note, className 
         <div>
           <p className="display text-[1.55rem] leading-none">{heading}</p>
           {subheading ? (
-            <p className="mt-1.5 text-[0.7rem] font-semibold tracking-[0.14em] text-[var(--color-ink-3)] uppercase">
+            <p className="mt-1.5 text-[0.7rem] font-semibold tracking-[0.14em] text-[var(--color-ink-2)] uppercase">
               {subheading}
             </p>
           ) : null}
@@ -33,7 +33,7 @@ export function TicketStub({ heading, subheading, rows, serial, note, className 
       <dl className="grid grid-cols-2 gap-x-4 gap-y-4 p-5 pl-6">
         {rows.map((row) => (
           <div key={row.label}>
-            <dt className="text-[0.64rem] font-semibold tracking-[0.13em] text-[var(--color-ink-3)] uppercase">
+            <dt className="text-[0.66rem] font-semibold tracking-[0.13em] text-[var(--color-ink-2)] uppercase">
               {row.label}
             </dt>
             <dd
@@ -54,7 +54,7 @@ export function TicketStub({ heading, subheading, rows, serial, note, className 
           ))}
         </div>
         {serial ? (
-          <p className="tabular text-[0.7rem] tracking-[0.08em] text-[var(--color-ink-3)]">No. {serial}</p>
+          <p className="tabular text-[0.7rem] tracking-[0.08em] text-[var(--color-ink-2)]">No. {serial}</p>
         ) : null}
       </div>
 

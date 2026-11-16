@@ -55,7 +55,7 @@ export function SiteFooter() {
       </div>
 
       <div className="border-t border-[var(--color-line-soft)]">
-        <div className="shell py-4 text-[0.8rem] leading-relaxed text-[var(--color-ink-3)]">
+        <div className="shell py-4 text-[0.82rem] leading-relaxed text-[var(--color-ink-2)]">
           <p>
             Situs demo untuk presentasi. Tidak ada transaksi nyata, tidak ada tiket yang
             diterbitkan, dan seluruh data acara masih contoh.

@@ -11,7 +11,7 @@ export function TierList({
   return (
     <fieldset id="tier" className="panel rounded-3xl p-5 sm:p-6">
       <legend className="display px-1 text-[1.7rem] leading-none">Kategori tiket</legend>
-      <p className="hint mt-2">
+      <p className="mt-2 text-sm text-[var(--color-ink-2)]">
         Harga per tiket. Biaya layanan {formatIDR(SERVICE_FEE)} ditambahkan di halaman pembayaran.
       </p>
 
@@ -42,7 +42,7 @@ export function TierList({
             <span className="tabular text-right text-[0.98rem] font-semibold text-[var(--color-ink)]">
               {formatIDR(tier.price)}
             </span>
-            <span className="col-span-2 text-[0.9rem] leading-snug text-[var(--color-ink-3)] sm:col-start-2 sm:col-span-2">
+            <span className="col-span-2 text-[0.9rem] leading-snug text-[var(--color-ink-2)] sm:col-start-2 sm:col-span-2">
               {tier.view}
             </span>
           </label>

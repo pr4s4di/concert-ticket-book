@@ -67,7 +67,7 @@ export default function TermsPage() {
               </span>
               <div>
                 <h2 className="text-[1.05rem] font-semibold text-[var(--color-ink)]">{rule.title}</h2>
-                <p className="mt-1.5 max-w-[60ch] text-[0.95rem] leading-relaxed text-[var(--color-ink-3)]">
+                <p className="mt-1.5 max-w-[60ch] text-[0.95rem] leading-relaxed text-[var(--color-ink-2)]">
                   {rule.body}
                 </p>
               </div>
@@ -76,7 +76,7 @@ export default function TermsPage() {
         ))}
       </ol>
 
-      <p className="mt-8 text-sm text-[var(--color-ink-3)]">
+      <p className="mt-8 text-sm text-[var(--color-ink-2)]">
         Ada pertanyaan? Hubungi panitia lewat{" "}
         <a
           className="link"

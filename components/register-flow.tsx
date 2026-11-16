@@ -94,7 +94,7 @@ export function RegisterFlow() {
           <p className="font-semibold text-[var(--color-ink)]">Sebelum lanjut</p>
           <ul className="mt-2 space-y-1.5">
             <li>Siapkan NIK 16 digit dan nomor WhatsApp aktif.</li>
-            <li>Data hanya tersimpan di tab browser ini sampai pembayaran selesai.</li>
+            <li>Data pendaftaran tersimpan di tab browser ini sampai pembayaran selesai.</li>
           </ul>
         </div>
       </div>
@@ -373,19 +373,19 @@ export function RegisterFlow() {
 
             <dl className="mt-5 space-y-3 text-sm">
               <div className="flex items-start justify-between gap-4">
-                <dt className="text-[var(--color-ink-3)]">Kategori</dt>
+                <dt className="text-[var(--color-ink-2)]">Kategori</dt>
                 <dd className="font-semibold text-[var(--color-ink)]">
                   {tier ? tier.name : "Belum dipilih"}
                 </dd>
               </div>
               <div className="flex items-start justify-between gap-4">
-                <dt className="text-[var(--color-ink-3)]">Harga tiket</dt>
+                <dt className="text-[var(--color-ink-2)]">Harga tiket</dt>
                 <dd className="tabular text-[var(--color-ink-2)]">
                   {tier ? formatIDR(tier.price) : "-"}
                 </dd>
               </div>
               <div className="flex items-start justify-between gap-4">
-                <dt className="text-[var(--color-ink-3)]">Biaya layanan</dt>
+                <dt className="text-[var(--color-ink-2)]">Biaya layanan</dt>
                 <dd className="tabular text-[var(--color-ink-2)]">
                   {tier ? formatIDR(SERVICE_FEE) : "-"}
                 </dd>
@@ -401,7 +401,7 @@ export function RegisterFlow() {
             <button type="submit" className="btn mt-6 w-full" disabled={submitting}>
               {submitting ? "Menyimpan..." : "Lanjut ke pembayaran"}
             </button>
-            <p className="hint mt-3">
+            <p className="mt-3 text-sm text-[var(--color-ink-2)]">
               Data disimpan di tab ini sampai pembayaran selesai, tidak dikirim ke mana pun.
             </p>
           </div>

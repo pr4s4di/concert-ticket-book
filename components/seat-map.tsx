@@ -73,7 +73,7 @@ export function SeatMap({ selected }: { selected: TierId | null }) {
           );
         })}
       </svg>
-      <figcaption className="mt-3 text-xs text-[var(--color-ink-3)]">
+      <figcaption className="mt-3 text-xs text-[var(--color-ink-2)]">
         Zona yang dipilih menyala. Area festival adalah area berdiri tanpa kursi.
       </figcaption>
     </figure>

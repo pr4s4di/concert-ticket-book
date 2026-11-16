@@ -120,13 +120,13 @@ export default function Home() {
       <section id="jadwal" className="border-b border-[var(--color-line-soft)]">
         <div className="shell py-16 lg:py-24">
           <div className="grid gap-8 lg:grid-cols-[1fr_1fr] lg:items-end">
-            <div className="reveal">
+            <div>
               <p className="kicker">Rundown hari acara</p>
               <h2 className="display mt-3 text-[clamp(2.2rem,5vw,4rem)] leading-[0.95]">
                 Datang sore, pulang dengan jadwal yang jelas
               </h2>
             </div>
-            <div className="reveal lg:pb-1">
+            <div className="lg:pb-1">
               <p className="max-w-[46ch] text-[var(--color-ink-2)]">
                 Semua area berada dalam satu lapangan. Pindah dari bazaar ke panggung cukup jalan
                 kaki. Jika ingin posisi depan di area festival, datang lebih awal.
@@ -142,14 +142,14 @@ export default function Home() {
             </div>
           </div>
 
-          <ol className="reveal mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {SCHEDULE.map((item) => (
               <li key={item.time} className="panel rounded-2xl p-5">
                 <p className="tabular display text-[2rem] leading-none text-[var(--color-accent)]">
                   {item.time}
                 </p>
                 <p className="mt-3 text-[1rem] font-semibold text-[var(--color-ink)]">{item.label}</p>
-                <p className="mt-1.5 text-[0.88rem] leading-relaxed text-[var(--color-ink-3)]">{item.note}</p>
+                <p className="mt-1.5 text-[0.88rem] leading-relaxed text-[var(--color-ink-2)]">{item.note}</p>
               </li>
             ))}
           </ol>
@@ -158,21 +158,21 @@ export default function Home() {
 
       <section className="border-b border-[var(--color-line-soft)] bg-[color-mix(in_oklab,var(--color-bg-elev)_45%,transparent)]">
         <div className="shell py-16 lg:py-24">
-          <div className="reveal flex flex-wrap items-end justify-between gap-6">
+          <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
               <p className="kicker">Fasilitas lapangan</p>
               <h2 className="display mt-3 text-[clamp(2rem,4.4vw,3.4rem)] leading-[0.95]">
                 Yang tersedia di area acara
               </h2>
             </div>
-            <p className="max-w-[36ch] text-sm text-[var(--color-ink-3)]">
+            <p className="max-w-[36ch] text-sm text-[var(--color-ink-2)]">
               Fasilitas di bawah sudah termasuk dalam pengalaman acara, kecuali pembelian di tenant.
             </p>
           </div>
 
           <ul className="mt-10 grid gap-4 md:grid-cols-2">
             {FACILITIES.map((facility, index) => (
-              <li key={facility.name} className="panel reveal rounded-3xl p-6">
+              <li key={facility.name} className="panel rounded-3xl p-6">
                 <div className="flex items-start gap-4">
                   <span className="tabular mt-0.5 inline-flex h-8 w-8 flex-none items-center justify-center rounded-full border border-[var(--color-line)] text-xs font-semibold text-[var(--color-accent)]">
                     {String(index + 1).padStart(2, "0")}
@@ -181,7 +181,7 @@ export default function Home() {
                     <h3 className="text-[1.2rem] font-semibold leading-tight text-[var(--color-ink)]">
                       {facility.name}
                     </h3>
-                    <p className="mt-2 text-[0.95rem] leading-relaxed text-[var(--color-ink-3)]">
+                    <p className="mt-2 text-[0.95rem] leading-relaxed text-[var(--color-ink-2)]">
                       {facility.body}
                     </p>
                   </div>
@@ -199,13 +199,13 @@ export default function Home() {
         />
         <div className="shell py-16 lg:py-24">
           <div className="grid gap-8 lg:grid-cols-[1fr_1fr] lg:items-end">
-            <div className="reveal">
+            <div>
               <p className="kicker">Kategori tiket</p>
               <h2 className="display mt-3 text-[clamp(2.2rem,5vw,4rem)] leading-[0.95]">
                 Pilih area duduk atau berdiri sesuai cara kamu menikmati konser
               </h2>
             </div>
-            <div className="reveal lg:pb-1">
+            <div className="lg:pb-1">
               <p className="max-w-[44ch] text-[var(--color-ink-2)]">
                 Harga di bawah sudah termasuk pajak. Biaya layanan {formatIDR(SERVICE_FEE)} akan
                 ditambahkan saat ringkasan pembayaran.
@@ -216,7 +216,7 @@ export default function Home() {
             </div>
           </div>
 
-          <ul className="reveal mt-10 grid gap-3 sm:grid-cols-2">
+          <ul className="mt-10 grid gap-3 sm:grid-cols-2">
             {TIERS.map((tier) => (
               <li
                 key={tier.id}

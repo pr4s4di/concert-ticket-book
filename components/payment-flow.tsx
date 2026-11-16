@@ -141,7 +141,7 @@ export function PaymentFlow() {
                     <span className="tier-name block text-[1.05rem] font-semibold leading-snug text-[var(--color-ink)]">
                       {item.name}
                     </span>
-                    <span className="mt-1 block text-[0.9rem] leading-snug text-[var(--color-ink-3)]">
+                    <span className="mt-1 block text-[0.9rem] leading-snug text-[var(--color-ink-2)]">
                       {item.note}
                     </span>
                   </span>
@@ -160,19 +160,19 @@ export function PaymentFlow() {
             <p className="kicker">Data pemesan</p>
             <dl className="mt-4 grid gap-4 text-sm sm:grid-cols-2">
               <div>
-                <dt className="text-[var(--color-ink-3)]">Nama</dt>
+                <dt className="text-[var(--color-ink-2)]">Nama</dt>
                 <dd className="mt-0.5 font-semibold text-[var(--color-ink)]">{draft.registration.fullName}</dd>
               </div>
               <div>
-                <dt className="text-[var(--color-ink-3)]">NIK</dt>
+                <dt className="text-[var(--color-ink-2)]">NIK</dt>
                 <dd className="tabular mt-0.5 font-semibold text-[var(--color-ink)]">{maskNik(draft.registration.nik)}</dd>
               </div>
               <div>
-                <dt className="text-[var(--color-ink-3)]">Email</dt>
+                <dt className="text-[var(--color-ink-2)]">Email</dt>
                 <dd className="mt-0.5 break-all font-medium text-[var(--color-ink-2)]">{draft.registration.email}</dd>
               </div>
               <div>
-                <dt className="text-[var(--color-ink-3)]">WhatsApp</dt>
+                <dt className="text-[var(--color-ink-2)]">WhatsApp</dt>
                 <dd className="tabular mt-0.5 font-medium text-[var(--color-ink-2)]">{draft.registration.phone}</dd>
               </div>
             </dl>
@@ -210,7 +210,7 @@ export function PaymentFlow() {
             {paying ? "Memproses pembayaran..." : `Bayar ${formatIDR(total)}`}
           </button>
 
-          <p className="hint mt-3" aria-live="polite">
+          <p className="mt-3 text-sm text-[var(--color-ink-2)]" aria-live="polite">
             {paying
               ? "Pembayaran sedang diproses. Jangan tutup halaman ini."
               : "Tombol ini hanya mensimulasikan pembayaran berhasil."}
