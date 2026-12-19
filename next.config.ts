@@ -1,10 +1,18 @@
 import type { NextConfig } from "next";
+import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
+
+if (process.env.NODE_ENV === "development") {
+  initOpenNextCloudflareForDev();
+}
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   devIndicators: false,
-  cacheComponents: true,
-  partialPrefetching: true,
+  // cacheComponents and partialPrefetching are disabled because
+  // @opennextjs/cloudflare does not yet support them and requests hang in workerd.
+  images: {
+    unoptimized: true,
+  },
   turbopack: {
     rules: {
       "*.css": {

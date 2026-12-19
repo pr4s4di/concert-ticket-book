@@ -29,13 +29,6 @@ export const metadata: Metadata = {
     "Konser sore di Lapangan Banteng, Jakarta, Sabtu 22 Mei 2027. Pilih kategori tiket, isi data pemesan, lalu selesaikan pendaftaran.",
 };
 
-/**
- * A nonce CSP is incompatible with a static shell: the nonce is minted per
- * request, so every route renders on demand. Opting out of the static shell
- * check is the documented trade for a strict script-src policy.
- */
-export const instant = false;
-
 export default async function RootLayout({ children }: { children: ReactNode }) {
   // The nonce CSP set in proxy.ts only applies to dynamically rendered pages.
   await connection();
